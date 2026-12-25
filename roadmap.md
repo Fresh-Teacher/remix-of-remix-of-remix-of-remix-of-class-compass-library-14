@@ -26,7 +26,7 @@
 - [x] Build OK; library, Radio, Fresh TV and About open on desktop and phone.
 - [ ] Add the TMDB key so Fresh TV movie details load live (waits on the owner's key).
 - [ ] Check audio/video playback and document downloads.
-- [ ] One source test fails unchanged: the GitHub Pages export list lacks the /freshflix/education pages (owner to decide whether to export them).
+- [x] Export existing Fresh TV education collections and lessons; the education export test now passes.
 - [ ] Update the canonical address (still https://fresh-teacher.github.io) once the final address is chosen.
 - The repository's .github workflows and its roadmap were left in the source repository.
 
@@ -117,8 +117,8 @@
 
 # SEO discovery improvements
 
-- [ ] Add real page-cover share tags and exclude Library/Radio search results from indexing.
-- [ ] Add a visible homepage introduction and section links without changing the door interaction.
-- [ ] Align sitemap, canonical URLs and bounded Pages exports, including 48 representative document pages and existing lesson routes.
+- [x] Add real page-cover share tags and exclude Library/Radio search results from indexing; browser checks pass.
+- [x] Add a visible homepage introduction and section links without changing the door interaction; desktop/phone and dark-theme checks pass.
+- [x] Align sitemap, canonical URLs and bounded Pages exports, including 48 representative document pages and existing lesson routes; focused discovery tests pass and preview sitemap lists all 48 documents and 2,444 lessons.
 - [ ] Verify focused tests, rendered pages, static export and build checks.
 - [ ] Deploy to fresh-teacher.github.io and check indexing in Search Console (waits on the owner's deployment and account).
