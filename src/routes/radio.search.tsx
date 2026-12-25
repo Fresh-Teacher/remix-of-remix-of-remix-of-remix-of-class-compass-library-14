@@ -32,7 +32,10 @@ export const Route = createFileRoute('/radio/search')({ staticData: { sitemap: f
     ]);
     return data;
   },
-  head: () => musicHead('Search music', 'Find artists, songs and live radio stations in the Fresh Radio music collection.', undefined, '/search'),
+  head: () => {
+    const head = musicHead('Search music', 'Find artists, songs and live radio stations in the Fresh Radio music collection.', undefined, '/search');
+    return { ...head, meta: [...head.meta, { name: 'robots', content: 'noindex, follow' }] };
+  },
   errorComponent: CatalogError,
   notFoundComponent: MissingMusic,
   component: SearchPage,

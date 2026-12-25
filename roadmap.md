@@ -114,3 +114,11 @@
 - [ ] Include the games homepage, all category hubs and seasonal pages in the sitemap and bounded GitHub Pages export.
 - [ ] Verify metadata, sitemap, focused tests and desktop/phone browsing.
 - [ ] Deploy to fresh-teacher.github.io and submit the sitemap to search engines (waits on the owner’s deployment and webmaster accounts).
+
+# SEO discovery improvements
+
+- [ ] Add real page-cover share tags and exclude Library/Radio search results from indexing.
+- [ ] Add a visible homepage introduction and section links without changing the door interaction.
+- [ ] Align sitemap, canonical URLs and bounded Pages exports, including 48 representative document pages and existing lesson routes.
+- [ ] Verify focused tests, rendered pages, static export and build checks.
+- [ ] Deploy to fresh-teacher.github.io and check indexing in Search Console (waits on the owner's deployment and account).
