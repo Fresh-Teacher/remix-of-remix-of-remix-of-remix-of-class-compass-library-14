@@ -2,7 +2,7 @@ import { PageAd } from '@/components/page-ad';
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useHydrated, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Puzzle, Search, Shuffle, Snowflake, Sparkles, Trophy, X, Zap } from "lucide-react";
+import { Baby, Bot, Box, Car, Compass, Crosshair, Gamepad2, Gem, Globe, Goal, Heart, Joystick, MousePointerClick, PersonStanding, Rocket, Users, Utensils, Gift, History, Home, Menu, Puzzle, Search, Shuffle, Snowflake, Sparkles, Trophy, X, Zap, ArrowLeft } from "lucide-react";
 import { catalogManifestQueryOptions, catalogPageQueryOptions } from "@/lib/games/catalog";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -36,6 +36,14 @@ export function PortalChrome({ children }: { children: ReactNode }) {
   useSearchShortcut(() => { setMobileOpen(false); setSearchOpen(true); searchInput.current?.focus(); });
   useEffect(() => { if (searchOpen) searchInput.current?.focus(); }, [searchOpen]);
   const closeSearch = () => { setSearchOpen(false); searchTrigger.current?.focus(); };
+  const updateQuery = (q: string) => {
+    const category = /^\/games\/category\/([^/]+)\/?$/.exec(location.pathname)?.[1];
+    if (category) {
+      void navigate({ to: '/games/category/$slug', params: { slug: category }, search: { q }, replace: true, resetScroll: false });
+    } else {
+      void navigate({ to: '/games', search: { q }, replace: true, resetScroll: false });
+    }
+  };
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
   useEffect(() => {
@@ -91,9 +99,9 @@ export function PortalChrome({ children }: { children: ReactNode }) {
         <Button variant="source" size="source" className="library-install-control library-theme-control" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} disabled={!hydrated} onClick={() => setTheme(value => value === "dark" ? "light" : "dark")}><span aria-hidden="true">{theme === "dark" ? '🌚' : '🌞'}</span></Button>
         {searchOpen && <form id="games-header-search" className="games-header-search" role="search" onSubmit={event => event.preventDefault()} onKeyDown={event => { if (event.key === "Escape") closeSearch(); }}>
           <Search size={18} aria-hidden="true" />
-          <input ref={searchInput} type="search" aria-label="Search all games" placeholder="Search games" value={query} autoComplete="off" onChange={event => void navigate({ to: "/games", search: event.target.value ? { q: event.target.value } : {}, replace: true, resetScroll: false })} />
-          {query && <Button variant="source" size="source" className="library-icon-control" aria-label="Clear search" onClick={() => void navigate({ to: "/games", search: {}, replace: true })}><X /></Button>}
-          <Button variant="source" size="source" className="library-icon-control" aria-label="Close search" onClick={closeSearch}><X /></Button>
+          <input ref={searchInput} type="search" aria-label="Search all games" placeholder="Search games" value={query} autoComplete="off" onChange={event => updateQuery(event.target.value)} />
+          {query && <Button variant="source" size="source" className="library-icon-control" aria-label="Clear search" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}><X /></Button>}
+          <Button variant="source" size="source" className="library-icon-control" aria-label="Close search" onClick={closeSearch}><ArrowLeft /></Button>
         </form>}
       </>} />
     <aside id="site-navigation" className="portal-sidebar">{navigation(false)}</aside>

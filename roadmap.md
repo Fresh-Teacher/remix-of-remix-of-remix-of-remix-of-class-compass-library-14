@@ -122,3 +122,9 @@
 - [x] Align sitemap, canonical URLs and bounded Pages exports, including 48 representative document pages and existing lesson routes; focused discovery tests pass and preview sitemap lists all 48 documents and 2,444 lessons.
 - [ ] Verify focused tests, rendered pages, static export and build checks.
 - [ ] Deploy to fresh-teacher.github.io and check indexing in Search Console (waits on the owner's deployment and account).
+
+# Cross-section search improvements
+- [ ] Fix Radio short-word, artist/title, reordered and misspelled song queries with ranked results.
+- [ ] Fix TV search focus, local search history and original-language fuzzy ranking.
+- [ ] Improve Games punctuation/typo matching, category context, total counts and more results.
+- [ ] Verify focused tests, browser search flows and latest build checks.
