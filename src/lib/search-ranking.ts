@@ -7,6 +7,13 @@ export function normalizeSearch(value: string) {
 function closeWord(a: string, b: string) {
   const limit = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0;
   if (!limit || /\d/.test(a) || Math.abs(a.length - b.length) > limit) return false;
+  // A neighboring-key swap is one common typing mistake, not two unrelated edits.
+  if (a.length === b.length) {
+    const differences = [...a].flatMap((letter, index) => letter === b[index] ? [] : [index]);
+    const [first, second] = differences;
+    if (differences.length === 2 && first !== undefined && second === first + 1
+      && a[first] === b[second] && a[second] === b[first]) return true;
+  }
   let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {
     const current = [i];

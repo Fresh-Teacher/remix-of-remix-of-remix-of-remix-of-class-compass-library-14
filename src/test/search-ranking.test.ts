@@ -10,6 +10,7 @@ describe('cross-section matching', () => {
     ['Sityalos', 'Sitya Loss', 'Eddy Kenzo'],
     ['spider man', 'Spider-Man', 'Action'], ['spidr man', 'Spider-Man', 'Action'],
     ['aveng', 'Avengers: Endgame', '2019'],
+    ['jigswa', 'Jigsaw', 'Puzzle'],
   ])('matches %s to %s', (query, title, context) => {
     expect(createSearchRanker(query)(title, context)).not.toBeNull();
   });

@@ -124,7 +124,7 @@
 - [ ] Deploy to fresh-teacher.github.io and check indexing in Search Console (waits on the owner's deployment and account).
 
 # Cross-section search improvements
-- [ ] Fix Radio short-word, artist/title, reordered and misspelled song queries with ranked results.
-- [ ] Fix TV search focus, local search history and original-language fuzzy ranking.
-- [ ] Improve Games punctuation/typo matching, category context, total counts and more results.
-- [ ] Verify focused tests, browser search flows and latest build checks.
+- [x] Fix Radio short-word, artist/title, reordered and misspelled song queries with ranked results; regenerate the complete 102,278-song index.
+- [x] Fix TV search focus, local search history and original-language fuzzy ranking.
+- [x] Improve Games punctuation/typo matching, category context, total counts and more results; keep open search clear of headings and remove duplicate clearing controls.
+- [x] Verify focused tests, desktop/phone browser search flows, pagination, refresh and latest build checks; full suite passes with 1,081 tests and 4 skipped.

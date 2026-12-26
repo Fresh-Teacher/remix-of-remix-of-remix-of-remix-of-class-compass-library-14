@@ -81,7 +81,7 @@ export function PortalChrome({ children }: { children: ReactNode }) {
     })}
   </nav>;
 
-  return <div className={`portal-shell fresh-restored${sidebarOpen ? "" : " fresh-rail-hidden"}`}>
+  return <div className={`portal-shell fresh-restored${sidebarOpen ? "" : " fresh-rail-hidden"}${searchOpen ? " games-search-open" : ""}`}>
     <a className="portal-skip-link" href="#main-content">Skip to games</a>
     <WoodenTopBar menu={<>
       <Button variant="source" size="source" className="library-icon-control fresh-desktop-toggle" aria-label={sidebarOpen ? "Hide menu" : "Show menu"} aria-expanded={sidebarOpen} aria-controls="site-navigation" disabled={!hydrated} onClick={() => setSidebarOpen(value => !value)}><Menu /></Button>
@@ -99,7 +99,7 @@ export function PortalChrome({ children }: { children: ReactNode }) {
         <Button variant="source" size="source" className="library-install-control library-theme-control" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} disabled={!hydrated} onClick={() => setTheme(value => value === "dark" ? "light" : "dark")}><span aria-hidden="true">{theme === "dark" ? '🌚' : '🌞'}</span></Button>
         {searchOpen && <form id="games-header-search" className="games-header-search" role="search" onSubmit={event => event.preventDefault()} onKeyDown={event => { if (event.key === "Escape") closeSearch(); }}>
           <Search size={18} aria-hidden="true" />
-          <input ref={searchInput} type="search" aria-label="Search all games" placeholder="Search games" value={query} autoComplete="off" onChange={event => updateQuery(event.target.value)} />
+          <input ref={searchInput} type="search" aria-label="Search all games" placeholder="Search games" value={query} autoComplete="off" className="[&::-webkit-search-cancel-button]:hidden" onChange={event => updateQuery(event.target.value)} />
           {query && <Button variant="source" size="source" className="library-icon-control" aria-label="Clear search" onClick={() => { updateQuery(''); searchInput.current?.focus(); }}><X /></Button>}
           <Button variant="source" size="source" className="library-icon-control" aria-label="Close search" onClick={closeSearch}><ArrowLeft /></Button>
         </form>}

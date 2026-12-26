@@ -23,4 +23,8 @@ describe('Games ranked search', () => {
   it('does not match an unrelated extra query word', () => {
     expect(searchGameIndex(index, 'spider football').total).toBe(0);
   });
+  it('handles neighboring-letter swaps without losing category context', () => {
+    const puzzles: SearchIndex = { categories: ['Puzzle'], games: [['Jigsaw Puzzle', 0, '']] };
+    expect(searchGameIndex(puzzles, 'jigswa', 60, 'Puzzle').items[0]?.title).toBe('Jigsaw Puzzle');
+  });
 });
