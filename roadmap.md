@@ -128,3 +128,9 @@
 - [x] Fix TV search focus, local search history and original-language fuzzy ranking.
 - [x] Improve Games punctuation/typo matching, category context, total counts and more results; keep open search clear of headings and remove duplicate clearing controls.
 - [x] Verify focused tests, desktop/phone browser search flows, pagination, refresh and latest build checks; full suite passes with 1,081 tests and 4 skipped.
+
+# Library-style Radio and Games search
+- [ ] Share the Library quick-search popup and preserve its document navigation.
+- [ ] Connect Radio song, artist and station previews with separate recent searches.
+- [ ] Connect Games previews and counts while preserving category context and worker search.
+- [ ] Verify keyboard, recent searches, full-results navigation, phone sizing and both themes; run tests and commit.
